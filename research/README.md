@@ -83,5 +83,11 @@ Buying the leading underdog, pregame favorite >= 80c that has dropped >= 25c:
   [-22.5, +29.1] — i.e. no demonstrable edge once you can actually get filled.
 - Entry uses the candle close of the minute containing the qualifying play; intra-minute
   slippage is not modelled.
-- Fee formula taken from secondary sources; confirm against kalshi.com/fee-schedule, which
-  rate-limits automated requests.
+- Fees used here: taker = `roundup(0.07 * C * P * (1-P))`, corroborated across multiple
+  secondary sources citing Kalshi's schedule effective 2026-07-07. NFL game markets are among
+  the ~129 series that also charge a **maker** fee, at coefficient `0.0175` (one quarter of
+  taker), charged only when a resting order fills. kalshi.com rate-limits automated requests,
+  so this was not read from the official PDF — confirm before sizing.
+- Because the maker rate is a quarter of the taker rate, any edge here is far more likely to
+  survive by resting a bid than by crossing the spread. The backtests in this study all pay
+  the taker fee and cross, so they are the pessimistic case.

@@ -1,0 +1,72 @@
+[
+ {
+  "rule": "Pregame 80c+ favorite has fallen 25c+",
+  "side": "Underdog",
+  "bets": 53,
+  "cost": 0.467,
+  "winrate": 32.1,
+  "roi": -31.4,
+  "ci_lo": -58.0,
+  "ci_hi": -5.6
+ },
+ {
+  "rule": "Pregame 80c+ favorite has fallen 35c+",
+  "side": "Underdog",
+  "bets": 38,
+  "cost": 0.605,
+  "winrate": 44.7,
+  "roi": -26.0,
+  "ci_lo": -50.8,
+  "ci_hi": -1.5
+ },
+ {
+  "rule": "Pregame 80c+ favorite trails, any margin",
+  "side": "Underdog",
+  "bets": 98,
+  "cost": 0.254,
+  "winrate": 17.3,
+  "roi": -31.8,
+  "ci_lo": -58.6,
+  "ci_hi": -4.5
+ },
+ {
+  "rule": "Pregame 65c+ favorite trails, any margin",
+  "side": "Underdog",
+  "bets": 256,
+  "cost": 0.353,
+  "winrate": 36.3,
+  "roi": 2.9,
+  "ci_lo": -12.4,
+  "ci_hi": 18.7
+ },
+ {
+  "rule": "Pregame 80c+ favorite has fallen 25c+",
+  "side": "Favorite",
+  "bets": 53,
+  "cost": 0.59,
+  "winrate": 67.9,
+  "roi": 15.1,
+  "ci_lo": -5.5,
+  "ci_hi": 34.1
+ },
+ {
+  "rule": "Pregame 80c+ favorite trails, any margin",
+  "side": "Favorite",
+  "bets": 98,
+  "cost": 0.791,
+  "winrate": 82.7,
+  "roi": 4.5,
+  "ci_lo": -4.3,
+  "ci_hi": 12.5
+ },
+ {
+  "rule": "Pregame 80c+ fallen 25c+, liquid books only",
+  "side": "Favorite",
+  "bets": 36,
+  "cost": 0.582,
+  "winrate": 61.1,
+  "roi": 5.0,
+  "ci_lo": -20.9,
+  "ci_hi": 30.2
+ }
+]

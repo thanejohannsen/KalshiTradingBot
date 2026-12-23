@@ -1,0 +1,44 @@
+[
+ {
+  "price": 0.1,
+  "spread_c": 1.39,
+  "fee_c": 0.58,
+  "hurdle_pp": 1.27
+ },
+ {
+  "price": 0.2,
+  "spread_c": 1.71,
+  "fee_c": 1.09,
+  "hurdle_pp": 1.94
+ },
+ {
+  "price": 0.3,
+  "spread_c": 2.06,
+  "fee_c": 1.45,
+  "hurdle_pp": 2.48
+ },
+ {
+  "price": 0.4,
+  "spread_c": 2.17,
+  "fee_c": 1.67,
+  "hurdle_pp": 2.75
+ },
+ {
+  "price": 0.5,
+  "spread_c": 2.38,
+  "fee_c": 1.74,
+  "hurdle_pp": 2.93
+ },
+ {
+  "price": 0.62,
+  "spread_c": 2.41,
+  "fee_c": 1.65,
+  "hurdle_pp": 2.85
+ },
+ {
+  "price": 0.8,
+  "spread_c": 2.18,
+  "fee_c": 1.15,
+  "hurdle_pp": 2.24
+ }
+]

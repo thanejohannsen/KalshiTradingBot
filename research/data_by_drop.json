@@ -1,0 +1,62 @@
+[
+ {
+  "bucket": "No drop",
+  "games": 363,
+  "obs": 25359,
+  "priced": 0.895,
+  "realized": 0.873,
+  "gap": 2.2,
+  "ci_lo": -1.6,
+  "ci_hi": 6.2
+ },
+ {
+  "bucket": "Fell 0-10c",
+  "games": 351,
+  "obs": 10534,
+  "priced": 0.78,
+  "realized": 0.776,
+  "gap": 0.4,
+  "ci_lo": -4.8,
+  "ci_hi": 5.9
+ },
+ {
+  "bucket": "Fell 10-20c",
+  "games": 218,
+  "obs": 4478,
+  "priced": 0.659,
+  "realized": 0.702,
+  "gap": -4.3,
+  "ci_lo": -11.3,
+  "ci_hi": 3.0
+ },
+ {
+  "bucket": "Fell 20-30c",
+  "games": 147,
+  "obs": 2378,
+  "priced": 0.559,
+  "realized": 0.669,
+  "gap": -11.1,
+  "ci_lo": -20.0,
+  "ci_hi": -1.6
+ },
+ {
+  "bucket": "Fell 30-45c",
+  "games": 120,
+  "obs": 2144,
+  "priced": 0.415,
+  "realized": 0.504,
+  "gap": -8.9,
+  "ci_lo": -20.0,
+  "ci_hi": 1.8
+ },
+ {
+  "bucket": "Fell 45c+",
+  "games": 90,
+  "obs": 2250,
+  "priced": 0.182,
+  "realized": 0.244,
+  "gap": -6.2,
+  "ci_lo": -18.0,
+  "ci_hi": 3.4
+ }
+]

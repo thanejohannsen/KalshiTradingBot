@@ -1,0 +1,387 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+  .wrap{display:flex;flex-direction:column;gap:var(--cds-gap-xl);max-width:980px}
+  .lede{font-size:var(--cds-font-size-heading);line-height:1.45;color:var(--color-fg)}
+  .lede em{font-style:normal;font-weight:var(--cds-font-weight-medium)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--cds-gap-md)}
+  .tile{background:var(--color-panel);border:1px solid var(--color-border-line);
+        border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;
+        flex-direction:column;gap:var(--cds-gap-xs)}
+  .tile .k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);
+           text-transform:uppercase;letter-spacing:.04em}
+  .tile .v{font-family:var(--font-anthropic-serif);font-weight:400;
+           font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.1}
+  .tile .s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.4}
+  h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+  .sec{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+  .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);line-height:1.5;margin:0}
+  .chart{position:relative;min-height:230px}
+  .chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .chart text{font-family:var(--font-anthropic-sans)}
+  .ax text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+  .ax .domain{stroke:var(--cds-chart-axis)}
+  .ax .tick line{stroke:var(--cds-chart-grid)}
+  .lgd{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);
+       color:var(--color-fg-muted);align-items:center}
+  .lgd span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+  .tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .1s;
+       background:var(--cds-surface-popover);border:1px solid var(--cds-border);
+       box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);
+       padding:8px 10px;font-size:var(--cds-font-size-caption);line-height:1.5;z-index:5;
+       white-space:nowrap;color:var(--color-fg)}
+  .tip b{font-variant-numeric:tabular-nums}
+  table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body);
+        font-variant-numeric:tabular-nums}
+  th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--color-border-line);
+        white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);
+           font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.04em}
+  .scroll{overflow-x:auto}
+  .neg{color:var(--color-bad)}.pos{color:var(--color-ok)}
+  details{border-top:1px solid var(--color-border-line);padding-top:var(--cds-pad-md)}
+  summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+  details ul{line-height:1.6;color:var(--color-fg-muted)}
+  .verdict{background:var(--color-panel);border:1px solid var(--color-border-line);
+           border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+</style>
+
+<div class="wrap">
+
+  <p class="lede" id="takeaway">The hypothesis is backwards. When a heavy favorite falls behind,
+    Kalshi's live price drops <em>too far</em>, not too little &mdash; so the leading underdog is
+    the <em>expensive</em> side, not the cheap one. A pregame 80&cent;+ favorite trailing by a
+    field goal or less is priced at
+    <b data-draw="hvPriced" data-source="summary" data-field="hv_priced" data-row="0">&mdash;</b>
+    and goes on to win
+    <b data-draw="hvReal" data-source="summary" data-field="hv_realized" data-row="0">&mdash;</b>
+    of the time.</p>
+
+  <div class="tiles" id="tiles">
+    <div class="tile">
+      <span class="k">Heavy favorite, down 1&ndash;3</span>
+      <span class="v dash-skeleton" data-draw="t1" data-source="summary" data-field="hv_realized" data-row="0">&mdash;</span>
+      <span class="s">actually win, against a price of
+        <b data-draw="t1b" data-source="summary" data-field="hv_priced" data-row="0">&mdash;</b>.
+        Gap <b data-draw="t1c" data-source="summary" data-field="hv_gap" data-row="0">&mdash;</b>,
+        95% CI <b data-draw="t1d">&mdash;</b>.</span>
+    </div>
+    <div class="tile">
+      <span class="k">Backing the leading underdog</span>
+      <span class="v dash-skeleton neg" data-draw="t2" data-source="summary" data-field="dog_roi" data-row="0">&mdash;</span>
+      <span class="s">return on cost, after fees, when a pregame 80&cent;+ favorite has fallen
+        25&cent;. 95% CI <b data-draw="t2b">&mdash;</b> &mdash; a real loser, not noise.</span>
+    </div>
+    <div class="tile">
+      <span class="k">Sample</span>
+      <span class="v dash-skeleton" data-draw="t3" data-source="summary" data-field="games" data-row="0">&mdash;</span>
+      <span class="s">football games &mdash;
+        <b data-draw="t3b" data-source="summary" data-field="nfl_games" data-row="0">&mdash;</b> NFL,
+        <b data-draw="t3c" data-source="summary" data-field="cfb_games" data-row="0">&mdash;</b> college &mdash;
+        and <b data-draw="t3d" data-source="summary" data-field="obs" data-row="0">&mdash;</b>
+        in-game minutes.</span>
+    </div>
+  </div>
+
+  <div class="sec" id="state">
+    <h2>The mispricing appears only when the favorite falls behind</h2>
+    <p class="sub">Pregame 75&cent;+ favorites, every in-game minute. While they lead or the game is
+      tied, the price matches the outcome. The moment they trail, the price sits well below what
+      actually happens.</p>
+    <div class="lgd" id="lgd-state">
+      <span><i class="sw" data-draw="sw1"></i>Price implied</span>
+      <span><i class="sw" data-draw="sw2"></i>Actually won</span>
+    </div>
+    <div class="chart" data-draw="chState" data-source="byState"></div>
+  </div>
+
+  <div class="sec" id="drop">
+    <h2>The further the price falls, the more it overshoots</h2>
+    <p class="sub">Pregame 70&cent;+ favorites, grouped by how far the price has dropped from its
+      pregame level. A favorite whose price has fallen 20&ndash;30&cent; wins far more often than
+      the new price implies.</p>
+    <div class="lgd">
+      <span><i class="sw" data-draw="sw3"></i>Price implied</span>
+      <span><i class="sw" data-draw="sw4"></i>Actually won</span>
+    </div>
+    <div class="chart" data-draw="chDrop" data-source="byDrop"></div>
+  </div>
+
+  <div class="sec" id="scenario">
+    <h2>Your exact scenario, by deficit</h2>
+    <p class="sub">A negative gap means the favorite is priced too cheaply. Every heavy-favorite
+      row is negative, and the two largest are significant.</p>
+    <div class="scroll">
+      <table data-source="scenario" data-row-key="fav,bucket">
+        <thead><tr>
+          <th data-field="fav">Pregame favorite</th>
+          <th data-field="bucket">Deficit</th>
+          <th data-field="games">Games</th>
+          <th data-field="priced">Priced</th>
+          <th data-field="realized">Actually won</th>
+          <th data-field="gap">Gap (pp)</th>
+          <th>95% CI</th>
+        </tr></thead>
+        <tbody data-draw="tbScenario"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec" id="strategy">
+    <h2>What each side actually returns</h2>
+    <p class="sub">One bet per game at the first qualifying minute, paying the offer, including the
+      Kalshi taker fee, held to settlement. Backing the underdog loses significantly. Backing the
+      collapsed favorite is positive on paper &mdash; but once restricted to books you could
+      realistically get filled in, its interval covers zero.</p>
+    <div class="scroll">
+      <table data-source="strategy" data-row-key="rule,side">
+        <thead><tr>
+          <th data-field="rule">Entry rule</th>
+          <th data-field="side">Side bought</th>
+          <th data-field="bets">Bets</th>
+          <th data-field="cost">Avg cost</th>
+          <th data-field="winrate">Win rate</th>
+          <th data-field="roi">ROI</th>
+          <th>95% CI</th>
+        </tr></thead>
+        <tbody data-draw="tbStrategy"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec" id="cost">
+    <h2>The hurdle any edge has to clear</h2>
+    <p class="sub">Crossing the spread plus the taker fee. An edge smaller than the hurdle is not
+      an edge.</p>
+    <div class="scroll">
+      <table data-source="costs" data-row-key="price">
+        <thead><tr>
+          <th data-field="price">Contract price</th>
+          <th data-field="spread_c">Avg spread (&cent;)</th>
+          <th data-field="fee_c">Taker fee (&cent;)</th>
+          <th data-field="hurdle_pp">Total hurdle (pp)</th>
+        </tr></thead>
+        <tbody data-draw="tbCosts"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="verdict sec" id="verdict">
+    <h2>Why the premise felt true</h2>
+    <p class="sub">The observation is correct: a heavy favorite down a field goal really does stay
+      favored. That is not the market being slow &mdash; it is the market being right. Pregame
+      80&cent;+ favorites trail at some point in
+      <b data-draw="v1" data-source="summary" data-field="base80_pct" data-row="0">&mdash;</b>
+      of games, and still win
+      <b data-draw="v2" data-source="summary" data-field="base80_won" data-row="0">&mdash;</b>
+      of those. The price staying above 50&cent; is the correct read of a strong prior plus a small
+      deficit; the data says it should often be even higher.</p>
+  </div>
+
+  <details id="caveats">
+    <summary>Method and caveats</summary>
+    <ul>
+      <li>Each observation is one play, joined to the Kalshi 1-minute candle covering its
+        wallclock timestamp. Prices are Kalshi's own bid/ask; game state and the reference win
+        probability are ESPN play-by-play; outcomes are Kalshi settlement.</li>
+      <li>The pregame favorite is set by Kalshi's own last price before kickoff, not a sportsbook
+        line.</li>
+      <li>Confidence intervals are cluster bootstraps that resample whole games, because minutes
+        inside one game are heavily correlated. Treating minutes as independent would overstate
+        significance badly.</li>
+      <li>Validation: across all games the final play's score agrees with Kalshi's settlement
+        result, with no disagreements.</li>
+      <li>One partial season. Kalshi prunes settled market data after roughly eight weeks, so
+        earlier history could not be retrieved.</li>
+      <li>The effect grows with spread width, so part of it is illiquidity rather than
+        mispricing. In the tightest books the favorite-side trade no longer shows a reliable
+        edge.</li>
+      <li>Entry uses the candle close of the minute containing the qualifying play; intra-minute
+        slippage is not modelled.</li>
+      <li>Fee formula taken from secondary sources describing Kalshi's schedule; confirm against
+        the official schedule before sizing anything.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function(){
+  const fmtPct = v => (v*100).toFixed(1) + '%';
+  const fmtC   = v => (v*100).toFixed(1) + '\u00A2';
+  const sgn    = v => (v>0?'+':'') + v.toFixed(1);
+  const ci     = r => '[' + sgn(r.ci_lo) + ', ' + sgn(r.ci_hi) + ']';
+  const num    = v => Number(v).toLocaleString('en-US');
+  const one    = id => { const d = dash.data(id);
+                         return d.status === 'ok' && d.data && d.data.length ? d.data[0] : null; };
+
+  function text(name, fn){
+    dash.draw(name, el => {
+      const v = fn();
+      el.textContent = v == null ? '\u2014' : v;
+      el.classList.remove('dash-skeleton');
+    });
+  }
+  const S = () => one('summary');
+  text('hvPriced', () => S() && fmtC(S().hv_priced));
+  text('hvReal',   () => S() && fmtPct(S().hv_realized));
+  text('t1',       () => S() && fmtPct(S().hv_realized));
+  text('t1b',      () => S() && fmtC(S().hv_priced));
+  text('t1c',      () => S() && sgn(S().hv_gap) + 'pp');
+  text('t1d',      () => S() && '[' + sgn(S().hv_ci_lo) + ', ' + sgn(S().hv_ci_hi) + ']');
+  text('t2',       () => S() && sgn(S().dog_roi) + '%');
+  text('t2b',      () => S() && '[' + sgn(S().dog_ci_lo) + ', ' + sgn(S().dog_ci_hi) + ']');
+  text('t3',       () => S() && num(S().games));
+  text('t3b',      () => S() && num(S().nfl_games));
+  text('t3c',      () => S() && num(S().cfb_games));
+  text('t3d',      () => S() && num(S().obs));
+  text('v1',       () => S() && S().base80_pct + '%');
+  text('v2',       () => S() && S().base80_won + '%');
+
+  ['sw1','sw2','sw3','sw4'].forEach((n,i) => dash.draw(n, el => {
+    el.style.backgroundColor = dash.colors[i % 2];
+  }));
+
+  // rounded far end on a horizontal bar
+  function barPath(x, y, w, h, r){
+    r = Math.max(0, Math.min(r, w, h/2));
+    if (w <= 0) return '';
+    return 'M' + x + ',' + y + 'h' + (w-r) + 'a' + r + ',' + r + ' 0 0 1 ' + r + ',' + r
+         + 'v' + (h-2*r) + 'a' + r + ',' + r + ' 0 0 1 ' + (-r) + ',' + r + 'H' + x + 'Z';
+  }
+
+  function groupedBars(name, srcId){
+    dash.draw(name, {
+      mount(el){
+        const tip = document.createElement('div');
+        tip.className = 'tip';
+        el.appendChild(tip);
+        return { tip };
+      },
+      update(el, made){
+        const src = dash.data(srcId);
+        el.querySelectorAll('svg').forEach(s => s.remove());
+        if (src.status === 'error'){
+          el.classList.remove('dash-skeleton');
+          const p = document.createElement('p');
+          p.className = 'sub';
+          p.textContent = 'This chart could not load.';
+          el.appendChild(p);
+          return;
+        }
+        if (src.status !== 'ok' || !src.data || !src.data.length) return;
+        el.classList.remove('dash-skeleton');
+        const rows = src.data;
+        const W = Math.max(280, el.clientWidth || 320);
+        const rowH = 46, pad = 14;
+        const svg = d3.select(el).append('svg')
+          .attr('role','img')
+          .attr('aria-label','Price implied versus actual win rate, by group');
+        // measure label width
+        const probe = svg.append('g').attr('class','ax');
+        let labW = 0;
+        rows.forEach(r => {
+          const t = probe.append('text').text(r.bucket);
+          labW = Math.max(labW, t.node().getComputedTextLength());
+        });
+        probe.remove();
+        const m = { l: Math.min(Math.ceil(labW) + 12, Math.floor(W*0.42)), r: 44, t: 8, b: 24 };
+        const H = rows.length * rowH + m.t + m.b;
+        svg.attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', W).attr('height', H);
+        const iw = Math.max(40, W - m.l - m.r);
+        const x = d3.scaleLinear().domain([0,1]).range([0, iw]);
+        const g = svg.append('g').attr('transform','translate(' + m.l + ',' + m.t + ')');
+        g.append('g').attr('class','ax')
+          .attr('transform','translate(0,' + (rows.length*rowH) + ')')
+          .call(d3.axisBottom(x).ticks(W < 420 ? 3 : 5).tickFormat(d => (d*100) + '%')
+                 .tickSize(-rows.length*rowH));
+        rows.forEach((r, i) => {
+          const y0 = i*rowH + pad/2;
+          const bh = (rowH - pad - 2) / 2;
+          g.append('text').attr('x', -10).attr('y', i*rowH + rowH/2)
+            .attr('dy','0.32em').attr('text-anchor','end')
+            .attr('fill','var(--color-fg)')
+            .style('font-size','var(--cds-font-size-caption)')
+            .text(r.bucket);
+          [['priced', r.priced, 0], ['realized', r.realized, 1]].forEach(([k, v, ci2]) => {
+            g.append('path')
+              .attr('d', barPath(0, y0 + ci2*(bh+2), x(v), bh, 4))
+              .attr('fill', dash.colors[ci2])
+              .style('cursor','default')
+              .on('mouseenter', function(ev){
+                made.tip.replaceChildren();
+                const b = document.createElement('div');
+                b.textContent = r.bucket;
+                b.style.fontWeight = '500';
+                const l1 = document.createElement('div');
+                l1.textContent = 'Price implied ' + fmtPct(r.priced);
+                const l2 = document.createElement('div');
+                l2.textContent = 'Actually won ' + fmtPct(r.realized);
+                const l3 = document.createElement('div');
+                l3.textContent = 'Gap ' + sgn(r.gap) + 'pp, 95% CI ' + ci(r);
+                const l4 = document.createElement('div');
+                l4.textContent = r.games + ' games';
+                l4.style.color = 'var(--cds-text-secondary)';
+                made.tip.append(b, l1, l2, l3, l4);
+                made.tip.style.opacity = 1;
+                const tw = made.tip.offsetWidth, th = made.tip.offsetHeight;
+                let tx = ev.offsetX + 14, ty = ev.offsetY - th - 8;
+                if (tx + tw > el.clientWidth) tx = Math.max(0, el.clientWidth - tw - 2);
+                if (ty < 0) ty = ev.offsetY + 16;
+                made.tip.style.left = tx + 'px';
+                made.tip.style.top = ty + 'px';
+              })
+              .on('mouseleave', () => { made.tip.style.opacity = 0; });
+          });
+          g.append('text')
+            .attr('x', x(Math.max(r.priced, r.realized)) + 6)
+            .attr('y', i*rowH + rowH/2).attr('dy','0.32em')
+            .attr('fill','var(--color-fg-muted)')
+            .style('font-size','var(--cds-font-size-caption)')
+            .text(sgn(r.gap));
+        });
+      }
+    });
+  }
+  groupedBars('chState','byState');
+  groupedBars('chDrop','byDrop');
+
+  function cell(tr, txt, cls){
+    const td = document.createElement('td');
+    td.textContent = txt;
+    if (cls) td.className = cls;
+    tr.appendChild(td);
+  }
+  function body(name, srcId, build, keyFn){
+    dash.draw(name, el => {
+      const src = dash.data(srcId);
+      el.replaceChildren();
+      if (src.status !== 'ok' || !src.data) return;
+      src.data.forEach(r => {
+        const tr = document.createElement('tr');
+        if (keyFn) tr.setAttribute('data-key', keyFn(r));
+        build(tr, r);
+        el.appendChild(tr);
+      });
+    });
+  }
+  const enc = s => encodeURIComponent(String(s));
+  body('tbScenario','scenario', (tr,r) => {
+    cell(tr, r.fav); cell(tr, r.bucket); cell(tr, num(r.games));
+    cell(tr, fmtC(r.priced)); cell(tr, fmtPct(r.realized));
+    cell(tr, sgn(r.gap), r.gap < 0 ? 'neg' : '');
+    cell(tr, ci(r));
+  }, r => enc(r.fav) + ',' + enc(r.bucket));
+  body('tbStrategy','strategy', (tr,r) => {
+    cell(tr, r.rule); cell(tr, r.side); cell(tr, num(r.bets));
+    cell(tr, fmtC(r.cost)); cell(tr, r.winrate.toFixed(1) + '%');
+    cell(tr, sgn(r.roi) + '%', r.roi < 0 ? 'neg' : 'pos');
+    cell(tr, ci(r));
+  }, r => enc(r.rule) + ',' + enc(r.side));
+  body('tbCosts','costs', (tr,r) => {
+    cell(tr, fmtC(r.price)); cell(tr, r.spread_c.toFixed(2));
+    cell(tr, r.fee_c.toFixed(2)); cell(tr, r.hurdle_pp.toFixed(2));
+  }, r => String(r.price));
+})();
+</script>

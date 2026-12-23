@@ -1,0 +1,32 @@
+[
+ {
+  "bucket": "Favorite leading",
+  "games": 263,
+  "obs": 19900,
+  "priced": 0.898,
+  "realized": 0.909,
+  "gap": -1.1,
+  "ci_lo": -5.1,
+  "ci_hi": 3.5
+ },
+ {
+  "bucket": "Scores tied",
+  "games": 270,
+  "obs": 6525,
+  "priced": 0.789,
+  "realized": 0.804,
+  "gap": -1.5,
+  "ci_lo": -8.5,
+  "ci_hi": 5.5
+ },
+ {
+  "bucket": "Favorite trailing",
+  "games": 143,
+  "obs": 6556,
+  "priced": 0.553,
+  "realized": 0.659,
+  "gap": -10.7,
+  "ci_lo": -20.4,
+  "ci_hi": -1.4
+ }
+]
