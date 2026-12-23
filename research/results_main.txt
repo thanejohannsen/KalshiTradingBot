@@ -1,0 +1,65 @@
+================================================================================================
+KALSHI LIVE FOOTBALL — IS THE TRAILING FAVORITE OVERPRICED?
+================================================================================================
+CFB: 574 games, 73237 in-game observations, 2026-10-27 .. 2026-12-22
+NFL: 117 games, 18779 in-game observations, 2026-10-26 .. 2026-12-21
+POOLED: 691 games, 92016 observations
+
+[1] CALIBRATION OF THE LIVE PRICE  (gap>0 = priced too HIGH)
+         price      n  games  priced  realized  gap(pp)             95% CI
+    (0.0, 0.1]   2485    166   0.053     0.066     -1.3        [-5.7,+2.3]
+    (0.1, 0.2]   2884    195   0.153     0.232     -7.9       [-15.8,-0.7]
+    (0.2, 0.3]   3580    230   0.252     0.308     -5.5       [-13.8,+2.5]
+    (0.3, 0.4]   4693    296   0.354     0.404     -5.0       [-12.7,+2.0]
+    (0.4, 0.5]   6328    350   0.452     0.534     -8.2       [-14.8,-1.2]
+    (0.5, 0.6]   9558    444   0.554     0.588     -3.4        [-9.4,+2.5]
+    (0.6, 0.7]  12141    506   0.652     0.679     -2.6        [-7.5,+3.1]
+    (0.7, 0.8]  13946    534   0.751     0.769     -1.8        [-6.2,+2.6]
+    (0.8, 0.9]  16230    552   0.853     0.875     -2.3        [-5.3,+1.2]
+    (0.9, 1.0]  20171    516   0.948     0.929     +1.9        [-1.0,+5.2]
+
+[2] FOCAL TEST — pregame favorite currently TRAILING
+    sport  pregame fav      n  games  priced  realized  gap(pp)             95% CI
+      NFL        >=65c   2575     40   0.452     0.473     -2.1      [-19.1,+12.6]
+      NFL        >=75c    815     14   0.592     0.600     -0.8      [-28.6,+23.1]
+      CFB        >=65c  10914    216   0.463     0.512     -4.9       [-12.2,+2.6]
+      CFB        >=75c   5741    129   0.547     0.668    -12.0       [-21.9,-1.9]
+      CFB        >=85c   2156     59   0.606     0.782    -17.6       [-28.7,-5.3]
+   POOLED        >=65c  13489    256   0.461     0.505     -4.4       [-11.6,+2.1]
+   POOLED        >=75c   6556    143   0.553     0.659    -10.7       [-20.5,-1.7]
+   POOLED        >=85c   2328     63   0.612     0.784    -17.1       [-27.9,-6.0]
+
+[3] STRATEGY — buy the leading underdog at the offer, hold to settlement
+    one bet per game, entered the first minute the favorite trails; fees included
+                                rule  bets   cost   win%     ROI%        95% CI (ROI%)
+             NFL dog | pre-fav>=0.65    40  0.382   40.0    +4.76       [-32.7, +45.1]
+             NFL dog | pre-fav>=0.75    14  0.325   35.7    +9.88       [-54.5, +77.6]
+             CFB dog | pre-fav>=0.65   216  0.348   35.6    +2.57       [-14.6, +19.0]
+             CFB dog | pre-fav>=0.75   129  0.288   23.3   -19.14        [-42.4, +5.7]
+             CFB dog | pre-fav>=0.85    59  0.232   16.9   -26.90       [-64.3, +10.1]
+          POOLED dog | pre-fav>=0.65   256  0.353   36.3    +2.94       [-13.4, +19.3]
+          POOLED dog | pre-fav>=0.75   143  0.291   24.5   -15.97        [-38.0, +6.7]
+          POOLED dog | pre-fav>=0.85    63  0.230   17.5   -23.94       [-60.1, +13.9]
+
+    control — buy the TRAILING FAVORITE instead:
+             NFL FAV | pre-fav>=0.75    14  0.710   64.3    -9.52       [-42.4, +18.7]
+             CFB FAV | pre-fav>=0.75   129  0.763   76.7    +0.59         [-8.9, +9.7]
+          POOLED FAV | pre-fav>=0.75   143  0.758   75.5    -0.34         [-8.5, +7.7]
+
+[4] KALSHI vs ESPN WIN-PROBABILITY MODEL  (n=91294)
+                         state      n  kalshi    espn  realized   K-ESPN
+           all in-game minutes  91294   0.681   0.660     0.703     +2.1
+      pre-fav>=0.65 & trailing  13349   0.460   0.404     0.504     +5.6
+      pre-fav>=0.75 & trailing   6479   0.553   0.475     0.659     +7.8
+     pre-fav>=0.75 & trail 1-3   2178   0.667   0.613     0.800     +5.4
+  Brier score: kalshi=0.1603  espn=0.1694   (lower is better)
+
+[5] TRANSACTION COST (what any edge must clear)
+    price  spread(c)   fee(c)   total hurdle(pp)
+     0.10       1.39     0.58               1.27
+     0.20       1.71     1.09               1.94
+     0.30       2.06     1.45               2.48
+     0.40       2.17     1.67               2.75
+     0.50       2.38     1.74               2.93
+     0.62       2.41     1.65               2.85
+     0.80       2.18     1.15               2.24
